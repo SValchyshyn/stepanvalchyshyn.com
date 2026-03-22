@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTag from '../components/SectionTag.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ButtonPrimary from '../components/ButtonPrimary.astro';
+
+const services = [
+  {
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    title: 'Engineering Leadership',
+    description: 'Embedded EM / engineering director capacity. I join your org, build or restructure teams, set up processes, and drive delivery.',
+  },
+  {
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>',
+    title: 'AI Adoption for Engineering Teams',
+    description: 'Integrating AI tools into engineering workflows — code generation, automated testing, documentation — to measurably boost team output.',
+  },
+  {
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+    title: 'Change Management',
+    description: 'Navigating reorgs, process overhauls, and crisis situations. Stabilizing teams during transitions and driving changes that stick.',
+  },
+  {
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>',
+    title: 'Team Building & Org Design',
+    description: 'Hiring pipelines, career ladders, team structure, engineering culture. From zero or restructuring what already exists.',
+  },
+  {
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+    title: 'Delivery & Efficiency',
+    description: 'Process audits, workflow improvements, reducing cycle time. Making your engineering org ship faster without burning out.',
+  },
+];
+
+const problems = {
+  col1: [
+    'Engineering team not shipping fast enough',
+    'No clear leadership structure or ownership',
+    'Struggling to hire or retain engineers',
+    'AI tools available but no adoption strategy',
+  ],
+  col2: [
+    'Org going through a reorg or crisis',
+    'Engineering and business teams misaligned',
+    'Processes that don\'t scale with the team',
+  ],
+};
+
+const engagements = [
+  'Fractional engineering leadership',
+  'Short-term consulting engagements',
+  'Advisory sessions',
+  'AI adoption workshops',
+  'Mentoring',
+];
+
+const audiences = [
+  'Startups building their first engineering org',
+  'Companies scaling through growing pains',
+  'Orgs looking to adopt AI in engineering',
+  'Teams in crisis or going through reorgs',
+];
+---
+
+<BaseLayout
+  title="Consultancy | Stepan Valchyshyn"
+  description="Engineering leadership as a service. Team building, AI adoption, change management, and delivery optimization."
+  canonicalPath="/consultancy"
+>
+  <!-- Intro -->
+  <section class="cons-intro section-container">
+    <SectionTag text="CONSULTANCY" />
+    <h1 class="cons-h1">Advisory & Consulting Services</h1>
+    <p class="cons-desc">I work as an embedded engineering leader — helping companies build teams, adopt AI across engineering workflows, manage organizational change, and improve how they deliver software.</p>
+  </section>
+
+  <!-- Services -->
+  <section class="services section-container">
+    <SectionTag text="SERVICES" />
+    <h2 class="services-h2">How I Can Help</h2>
+    <div class="services-grid">
+      {services.map(s => (
+        <ServiceCard icon={s.icon} title={s.title} description={s.description} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Problems -->
+  <section class="problems section-container">
+    <SectionTag text="PROBLEMS I CAN HELP SOLVE" />
+    <div class="problems-grid">
+      <div class="problems-col">
+        {problems.col1.map(p => (
+          <p class="problem-item">&bull;&nbsp; {p}</p>
+        ))}
+      </div>
+      <div class="problems-col">
+        {problems.col2.map(p => (
+          <p class="problem-item">&bull;&nbsp; {p}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Engagement + Who I Work With -->
+  <section class="engagement section-container">
+    <div class="eng-col">
+      <SectionTag text="ENGAGEMENT FORMATS" />
+      <div class="eng-list">
+        {engagements.map(e => (
+          <p class="eng-item">&bull;&nbsp; {e}</p>
+        ))}
+      </div>
+    </div>
+    <div class="eng-col">
+      <SectionTag text="WHO I WORK WITH" />
+      <div class="eng-list">
+        {audiences.map(a => (
+          <p class="eng-item">&bull;&nbsp; {a}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cons-cta section-container">
+    <h2 class="cta-h2">Ready to discuss an engagement?</h2>
+    <p class="cta-desc">Tell me what's going on with your engineering org. I'll tell you if I can help.</p>
+    <ButtonPrimary href="/contact" label="Discuss an Engagement" />
+  </section>
+</BaseLayout>
+
+<style>
+  /* Intro */
+  .cons-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: var(--bg-primary);
+    padding-bottom: 60px;
+  }
+
+  .cons-h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+  }
+
+  .cons-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 700px;
+  }
+
+  /* Services */
+  .services {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    background: var(--bg-primary);
+    padding-top: 40px;
+    padding-bottom: 60px;
+  }
+
+  .services-h2 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  /* Problems */
+  .problems {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background: var(--bg-surface-alt);
+  }
+
+  .problems-grid {
+    display: flex;
+    gap: 40px;
+  }
+
+  .problems-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .problem-item {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  /* Engagement */
+  .engagement {
+    display: flex;
+    gap: 60px;
+    background: var(--bg-primary);
+  }
+
+  .eng-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+  }
+
+  .eng-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .eng-item {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  /* CTA */
+  .cons-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: var(--bg-surface-alt);
+    text-align: center;
+  }
+
+  .cta-h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .cta-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .engagement {
+      flex-direction: column;
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .cons-intro {
+      padding-top: 40px;
+      padding-bottom: 40px;
+      gap: 20px;
+    }
+
+    .cons-h1 {
+      font-size: 26px;
+    }
+
+    .services {
+      padding-top: 40px;
+      gap: 24px;
+    }
+
+    .services-h2 {
+      font-size: 20px;
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .problems {
+      gap: 20px;
+    }
+
+    .problems-grid {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .engagement {
+      gap: 40px;
+    }
+
+    .cta-h2 {
+      font-size: 20px;
+    }
+  }
+</style>

@@ -1,0 +1,430 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTag from '../components/SectionTag.astro';
+import ButtonPrimary from '../components/ButtonPrimary.astro';
+import ButtonSecondary from '../components/ButtonSecondary.astro';
+import HighlightCard from '../components/HighlightCard.astro';
+
+const highlights = [
+  {
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    title: 'Org Building from Zero',
+    description: 'Built an engineering org from first hire to 20+ engineers. Hiring, onboarding, career frameworks, team culture — all from scratch.',
+  },
+  {
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>',
+    title: 'AI-Powered Engineering',
+    description: 'Driving AI adoption across engineering teams — from code generation to automated QA — to accelerate delivery and reduce operational costs.',
+  },
+  {
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>',
+    title: '$10M+ Revenue Impact',
+    description: 'Led pre-sales and client consulting across Europe, NA, and APAC. Built the pre-sale framework that increased sales volume 50% in year one.',
+  },
+  {
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+    title: 'Process & Delivery',
+    description: 'Cut development time 30% and support costs 75% through modular architecture, standardized workflows, and clear ownership.',
+  },
+  {
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.84Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>',
+    title: 'Scalable Architecture',
+    description: 'Designed platforms serving millions of users across 10+ enterprise clients. White-label SaaS, multi-architecture systems, modular design.',
+  },
+  {
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>',
+    title: 'Cross-Functional Alignment',
+    description: '30% company-wide cost optimization by bridging engineering, product, sales, and operations. Driving changes that stick.',
+  },
+];
+
+const consultancyThemes = [
+  'Engineering Leadership',
+  'AI Adoption',
+  'Team Building',
+  'Change Management',
+  'Delivery Optimization',
+];
+---
+
+<BaseLayout
+  title="Stepan Valchyshyn | Engineering Leadership & Consulting"
+  description="Engineering leader and consultant. Building efficient engineering teams, driving AI adoption, and improving delivery at scale."
+>
+  <!-- Hero -->
+  <section id="hero" class="hero section-container">
+    <div class="hero-text">
+      <SectionTag text="ENGINEERING LEADERSHIP" />
+      <h1 class="hero-h1">I build engineering teams that deliver</h1>
+      <p class="hero-sub">10+ years in software engineering and leadership. I help organizations build scalable teams, adopt AI across engineering workflows, and ship with less friction.</p>
+      <div class="hero-ctas">
+        <ButtonPrimary href="/cv" label="View CV" />
+        <ButtonSecondary href="/consultancy" label="Consultancy" />
+        <a href="/contact" class="hero-contact">Get in touch &rarr;</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <img src="/photo.jpg" alt="Stepan Valchyshyn" class="hero-img" />
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about section-container">
+    <div class="about-text">
+      <SectionTag text="ABOUT" />
+      <h2 class="about-h2">Professional Summary</h2>
+      <p class="about-p">Started as a developer, grew through tech lead and architecture into engineering management. Built a 20-person engineering org from scratch, shipped products to millions of users, and drove $10M+ in pre-sales revenue.</p>
+      <p class="about-p">Having worked as an engineer, pre-sale consultant, and product owner — I understand how products are envisioned, built, and sold. That full-lifecycle perspective is what I bring to every team I lead.</p>
+      <p class="about-p">Now I focus on building efficient engineering teams, introducing AI-powered workflows that measurably improve delivery, and helping organizations navigate change.</p>
+    </div>
+    <div class="core-focus">
+      <span class="focus-label">CORE FOCUS</span>
+      <span class="focus-item">Engineering Leadership</span>
+      <span class="focus-item">Team Building & Scaling</span>
+      <span class="focus-item">AI Adoption in Engineering</span>
+      <span class="focus-item">Delivery & Process Efficiency</span>
+      <span class="focus-item">Change Management</span>
+      <span class="focus-item">Software Architecture</span>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section id="highlights" class="highlights section-container">
+    <div class="hl-header">
+      <SectionTag text="EXPERIENCE" />
+      <h2 class="hl-h2">Highlights</h2>
+    </div>
+    <div class="hl-grid">
+      {highlights.map(h => (
+        <HighlightCard icon={h.icon} title={h.title} description={h.description} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Consultancy Preview -->
+  <section id="consulting-preview" class="consult-preview section-container">
+    <SectionTag text="CONSULTANCY" />
+    <h2 class="cp-h2">Advisory & Consulting</h2>
+    <p class="cp-desc">Engineering leadership as a service. I help companies build teams, adopt AI, and fix what's slowing them down.</p>
+    <div class="cp-themes">
+      {consultancyThemes.map(theme => (
+        <span class="cp-tag">{theme}</span>
+      ))}
+    </div>
+    <ButtonPrimary href="/consultancy" label="Explore Consultancy" />
+  </section>
+
+  <!-- Contact Preview -->
+  <section id="contact-preview" class="contact-preview section-container">
+    <h2 class="cpv-h2">Let's Connect</h2>
+    <p class="cpv-desc">Open to conversations about leadership roles, consulting, or mentoring.</p>
+    <ButtonPrimary href="/contact" label="Contact Me" />
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    background: var(--bg-primary);
+  }
+
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex: 1;
+  }
+
+  .hero-h1 {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+    max-width: 520px;
+  }
+
+  .hero-sub {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 460px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .hero-contact {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .hero-photo {
+    width: 380px;
+    min-width: 380px;
+    height: 440px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* About */
+  .about {
+    display: flex;
+    gap: 60px;
+    background: var(--bg-primary);
+  }
+
+  .about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+  }
+
+  .about-h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+  }
+
+  .about-p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 600px;
+  }
+
+  .core-focus {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 340px;
+    min-width: 340px;
+  }
+
+  .focus-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+
+  .focus-item {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+
+  /* Highlights */
+  .highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    background: var(--bg-surface-alt);
+  }
+
+  .hl-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hl-h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+  }
+
+  .hl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  /* Consultancy Preview */
+  .consult-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    background: var(--bg-primary);
+    text-align: center;
+  }
+
+  .cp-h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+  }
+
+  .cp-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 600px;
+  }
+
+  .cp-themes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .cp-tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    padding: 10px 20px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  /* Contact Preview */
+  .contact-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    background: var(--bg-surface-alt);
+    text-align: center;
+  }
+
+  .cpv-h2 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+  }
+
+  .cpv-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 520px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .hero {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-photo {
+      width: 100%;
+      min-width: unset;
+      height: 300px;
+    }
+
+    .about {
+      flex-direction: column;
+    }
+
+    .core-focus {
+      width: 100%;
+      min-width: unset;
+    }
+
+    .hl-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      flex-direction: column-reverse;
+      gap: 32px;
+      padding: 40px 20px;
+    }
+
+    .hero-photo {
+      width: 100%;
+      min-width: unset;
+      height: 280px;
+      border-radius: 8px;
+    }
+
+    .hero-h1 {
+      font-size: 28px;
+      max-width: 100%;
+    }
+
+    .hero-sub {
+      max-width: 100%;
+    }
+
+    .hero-ctas {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .hero-ctas :global(.btn-primary),
+    .hero-ctas :global(.btn-secondary) {
+      width: 100%;
+      text-align: center;
+    }
+
+    .hero-contact {
+      text-align: center;
+    }
+
+    .about {
+      gap: 24px;
+    }
+
+    .about-h2 {
+      font-size: 22px;
+    }
+
+    .core-focus {
+      padding: 20px;
+      gap: 14px;
+    }
+
+    .hl-h2 {
+      font-size: 22px;
+    }
+
+    .hl-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .cp-h2 {
+      font-size: 22px;
+    }
+
+    .cp-themes {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cpv-h2 {
+      font-size: 20px;
+    }
+  }
+</style>
