@@ -1,0 +1,138 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionTag from '../components/SectionTag.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout
+  title="Contact | Stepan Valchyshyn"
+  description="Get in touch for consulting, leadership opportunities, mentoring, or collaboration."
+  canonicalPath="/contact"
+>
+  <!-- Intro -->
+  <section class="contact-intro section-container">
+    <SectionTag text="CONTACT" />
+    <h1 class="contact-h1">Get in Touch</h1>
+    <p class="contact-desc">Consulting, roles, mentoring, or just a conversation — reach out.</p>
+  </section>
+
+  <!-- Body -->
+  <section class="contact-body section-container">
+    <div class="contact-methods">
+      <span class="methods-label">CONTACT METHODS</span>
+      <a href="mailto:valchyshyn.stepan@gmail.com" class="method-row">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="method-icon"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span class="method-text">valchyshyn.stepan@gmail.com</span>
+      </a>
+      <a href="https://linkedin.com/in/valchyshyn-stepan" target="_blank" rel="noopener noreferrer" class="method-row">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="method-icon"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        <span class="method-text">linkedin.com/in/valchyshyn-stepan</span>
+      </a>
+    </div>
+    <ContactForm />
+  </section>
+</BaseLayout>
+
+<style>
+  /* Intro */
+  .contact-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: var(--bg-primary);
+    padding-bottom: 40px;
+  }
+
+  .contact-h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+  }
+
+  .contact-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 600px;
+  }
+
+  /* Body */
+  .contact-body {
+    display: flex;
+    gap: 60px;
+    background: var(--bg-primary);
+    padding-top: 40px;
+  }
+
+  .contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 340px;
+    min-width: 280px;
+  }
+
+  .methods-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+
+  .method-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: opacity 0.2s;
+  }
+
+  .method-row:hover {
+    opacity: 0.8;
+  }
+
+  .method-icon {
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .method-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .contact-body {
+      flex-direction: column;
+    }
+
+    .contact-methods {
+      width: 100%;
+      min-width: unset;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .contact-intro {
+      padding-top: 40px;
+      padding-bottom: 24px;
+    }
+
+    .contact-h1 {
+      font-size: 28px;
+    }
+
+    .contact-body {
+      padding-top: 0;
+    }
+
+    .methods-label {
+      font-size: 10px;
+    }
+
+    .method-text {
+      font-size: 12px;
+    }
+  }
+</style>
