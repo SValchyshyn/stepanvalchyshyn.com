@@ -82,6 +82,10 @@ input, select, textarea {
 .section-container:nth-child(5) { animation-delay: 0.32s; }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .section-container {
     animation: none;
   }
